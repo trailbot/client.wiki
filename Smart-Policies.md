@@ -1,3 +1,12 @@
+**Smart Policies**
+* [Ready-to-use policies](#ready-to-use-policies)
+* [Writing your own policies](#writing-your-own-policies)
+ * [Policy package structure](#policy-package-structure)
+ * [package.json example](#package.json-example)
+ * [Policy script example](#policy-script-example)
+
+---
+
 **Smart Policies** are scripts that receive notifications every time a watched file changes. Policies trigger actions such as emailing someone, reverting changes or shutting the system down.
 
 Currently you can write policies in Javascript, CoffeeScript or IcedCoffeeScript.
