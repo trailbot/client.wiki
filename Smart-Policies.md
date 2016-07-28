@@ -2,7 +2,7 @@
 * [Ready-to-use policies](#ready-to-use-policies)
 * [Writing your own policies](#writing-your-own-policies)
  * [Policy package structure](#policy-package-structure)
- * [package.json example](#package.json-example)
+ * [package.json example](#package-json-example)
  * [Policy script example](#policy-script-example)
 
 ---
