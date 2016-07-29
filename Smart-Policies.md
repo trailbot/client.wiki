@@ -4,6 +4,7 @@
  * [Policy package structure](#policy-package-structure)
  * [package.json example](#packagejson-example)
  * [Policy script example](#policy-script-example)
+ * [Receiver payload](#receiver-payload)
 
 ---
 
@@ -52,13 +53,16 @@ The `policy.params` is optional and defines variables that you can customize whe
     "params": {
       "from": {
         "type": "email",
-        "label": "Sender address"
+        "label": "Sender address",
+        "required": true,
+        "tip": "The address to show as sender of the email."
       },
       "to": {
         "type": "email",
         "label": "Recipient address"
       }
-    }
+    },
+    "defaultName": "Email notifications"
   }
 }
 ```
@@ -85,3 +89,5 @@ The changes are:
 """
     msg.send()
 ```
+
+### Receiver payload
