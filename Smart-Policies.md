@@ -86,7 +86,7 @@ The `policy.params` defines variables that you can customize when you  attach th
 The possible attributes under `policy.params` are:
 
 | Attribute | Description | Required |
-|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
+|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------:|
 | __type__ | Type of field to be shown when configuring this parameter.  | :white_check_mark: |
 | __label__ | Label (show description) to be shown before this field. | :white_check_mark: |
 | __tip__ | Long description or advise on how to fill this field. | :x: |
