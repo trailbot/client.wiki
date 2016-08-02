@@ -87,12 +87,12 @@ The possible attributes under `policy.params` are:
 
 | Attribute | Description | Required |
 |------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
-| __type__ | Type of field to be shown when configuring this parameter.  | ✅ |
-| __label__ | Label (show description) to be shown before this field. | ✅ |
-| __tip__ | Long description or advise on how to fill this field. | ❌ |
-| __default__ | Default value for this attribute. | ❌ |
-| __required__ | Whether this field is compulsory or not. | ❌ |
-| __options__ | (Only if type is `select`) Object with available options and corresponding labels. E.g.:```{   "opt1" : {     "label": "First option"   },   "opt2" : {     "label": "Second option"   } } ``` | ❌ |
+| __type__ | Type of field to be shown when configuring this parameter.  | :white_check_mark: |
+| __label__ | Label (show description) to be shown before this field. | :white_check_mark: |
+| __tip__ | Long description or advise on how to fill this field. | :x: |
+| __default__ | Default value for this attribute. | :x: |
+| __required__ | Whether this field is compulsory or not. | :x: |
+| __options__ | (Only if type is `select`) Object with available options and corresponding labels. E.g.:```{   "opt1" : {     "label": "First option"   },   "opt2" : {     "label": "Second option"   } } ``` | :x: |
 
 ### Parameters field types
 The allowed values for `type` are: `text`, `checkbox`, `color`, `date`, `datetime`, `datetime-local`, `email`, `month`, `number`, `password`, `range`, `tel`, `time`, `url`, `week` and `select`.
