@@ -38,12 +38,10 @@ Every time a watched file gets modified, the watcher generates a diff. Such [dif
 * `README.md`: (optional)
 
 ### package.json example
-The `policy` object is compulsory and must contain the `language` attribute. Possible values are `javascript`, `coffeescript` or `icedcoffeescript`.
 
-The `policy.params` is optional and defines variables that you can customize when you  attach the policy to a watched file. Their values are passed to the policy script's constructor.
 ```json
 {
-  "name": "policy-mailer",
+  "name": "mailer-policy",
   "version": "0.0.1",
   "dependencies": {
     "email": "0.2.6"
@@ -59,13 +57,45 @@ The `policy.params` is optional and defines variables that you can customize whe
       },
       "to": {
         "type": "email",
-        "label": "Recipient address"
+        "required": true,
+        "tip": "The email will be sent to this address."
+      },
+      "format": {
+        "type": "select",
+        "label": "Format",
+        "options": {     
+          "plain": {
+            "label": "Plain text"
+          },
+          "html": {
+            "label": "HTML"
+          }
+        },
+        "default": "plain"
       }
     },
     "defaultName": "Email notifications"
   }
 }
 ```
+
+The `policy` object is compulsory and must contain the `language` attribute. Possible values are `javascript`, `coffeescript` or `icedcoffeescript`.
+
+The `policy.params` defines variables that you can customize when you  attach the policy to a watched file. Their values are passed to the policy script's constructor.
+
+The possible attributes under `policy.params` are:
+
+| Attribute | Description | Required |
+|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
+| __type__ | Type of field to be shown when configuring this parameter.  | ✅ |
+| __label__ | Label (show description) to be shown before this field. | ✅ |
+| __tip__ | Long description or advise on how to fill this field. | ❌ |
+| __default__ | Default value for this attribute. | ❌ |
+| __required__ | Whether this field is compulsory or not. | ❌ |
+| __options__ | (Only if type is `select`) Object with available options and corresponding labels. E.g.:```{   "opt1" : {     "label": "First option"   },   "opt2" : {     "label": "Second option"   } } ``` | ❌ |
+
+### Parameters field types
+The allowed values for `type` are: `text`, `checkbox`, `color`, `date`, `datetime`, `datetime-local`, `email`, `month`, `number`, `password`, `range`, `tel`, `time`, `url`, `week` and `select`.
 
 ### Policy script example
 You can name your main class as you prefer as long as you export it by assigning it to `module.exports`.
@@ -78,16 +108,17 @@ module.exports = class Policy
     @from = params.from
     @to = params.to
 
-  receiver : (changes) =>
+  receiver : (changes, metadata) =>
     msg = new Email
       from: @from
       to: @to
       subject: """File "#{@file}" has been modified"""
       body: """File "#{@file}" has been modified.
-The changes are:
-#{JSON.stringify changes}
-"""
+        The changes are:
+        #{JSON.stringify changes}
+        """
     msg.send()
 ```
 
 ### Receiver payload
+
