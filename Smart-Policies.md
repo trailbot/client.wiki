@@ -94,7 +94,7 @@ The possible attributes under `policy.params` are:
 | __required__ | Whether this field is compulsory or not. | :x: |
 | __options__ | (Only if type is `select`) Object with available options and corresponding labels. E.g.:```{   "opt1" : {     "label": "First option"   },   "opt2" : {     "label": "Second option"   } } ``` | :x: |
 
-### Parameters field types
+#### Parameters field types
 The allowed values for `type` are: `text`, `checkbox`, `color`, `date`, `datetime`, `datetime-local`, `email`, `month`, `number`, `password`, `range`, `tel`, `time`, `url`, `week` and `select`.
 
 ### Policy script example
@@ -122,3 +122,57 @@ module.exports = class Policy
 
 ### Receiver payload
 
+The `receiver` method takes two arguments: `changes` and `metadata`.
+
+##### `changes` argument
+The `changes` argument receives an `Array` of different objects representing the diff between previous and current version of the modified file.
+
+Changes example: _(This depicts Alice trying to hide a root session and pretend to be Bob)_
+```json
+[
+   {
+      "type":"ellipsis",
+      "size":439
+   },
+   {
+      "type":"fill",
+      "start":440,
+      "lines":[
+         "Jul 14 18:25:10 server: someone : TTY=pts/14 ; PWD=/home/alice ; USER=alice",
+         "Jul 14 18:25:10 server: pam_unix: session opened for user alice by (uid=0)"
+      ]
+   },
+   {
+      "type":"rem",
+      "start":442,
+      "lines":[
+         "Jul 14 18:25:10 server su[6249]: + /dev/pts/14 root:root",
+         "Jul 14 18:25:10 server su[6249]: pam_unix(su:session): session opened for user root by (uid=0)",
+      ]
+   },
+   {
+      "type":"add",
+      "start":444,
+      "lines":[
+         "Jul 14 18:25:10 server su[6249]: + /dev/pts/14 bob:bob",
+         "Jul 14 18:25:10 server su[6249]: pam_unix(su:session): session opened for user bob by (uid=0)",
+      ]
+   }
+]
+```
+Possible values for the `type` attribute are:
+
+| Value | Description |
+|----------|---------------------------------------|
+| __ellipsis__ | Represent a certain number of omitted lines which are irrelevant to the diff. |
+| __fill__ | Contain a few lines surrounding the changes for helping to contextualize them. |
+| __add__ | Contain added lines |
+| __rem__ | Contain removed lines |
+
+##### `metadata` argument
+The `metadata` argument receives an object containing the following keys and values:
+
+| Key | Description |
+|----------|---------------------------------------|
+| __prev__ | Previous content of the modified file. |
+| __cur__ | Current content of the modified file. |
