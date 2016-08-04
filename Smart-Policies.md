@@ -22,12 +22,13 @@ Every time a watched file gets modified, the watcher generates a diff. Such [dif
 
 ## Ready-to-use policies
 
-* **Mailer**: sends an email with the diff between previous version of a file and current one.
-* **Backup**: backs up a file to a different location every time it gets modified.
-* **Rollbacker**: rolls modified files back to the previous version.
-* **Shutdown**: shuts the whole system down.
-* **Stamper**: embeds your files into the blockchain.
-* **Zapier** (coming soon): connects your file events to a whole world of apps.
+* [**Mailer**](https://github.com/trailbot/mailer-policy): sends an email with the diff between previous version of a file and current one.
+* [**Backup**](https://github.com/trailbot/backup-policy): backs up a file to a different location every time it gets modified.
+* [**Rollback**](https://github.com/trailbot/rollbacker-policy): rolls modified files back to the previous version.
+* [**Shutdown**](https://github.com/trailbot/shutdown-policy): shuts the whole system down.
+* [**Stamper**](https://github.com/trailbot/stamper-policy): embeds your files into the blockchain.
+* **Zapier**: (comming soon) connects your file events to a whole world of apps.
+* __Do you have any interesting Smart Policy?__ File an issue and we will be happy to add it to this list.
 
 ## Writing your own policies
 
