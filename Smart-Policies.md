@@ -123,10 +123,17 @@ module.exports = class Policy
 
 ### Receiver payload
 
-The `receiver` method takes two arguments: `changes` and `metadata`.
+The `receiver` method takes one single argument in the form of a Javascript object containing the following keys:
 
-##### `changes` argument
-The `changes` argument receives an `Array` of different objects representing the diff between previous and current version of the modified file.
+| Key | Description |
+|-----|-------------|
+| diff | The diff describing the changes occurred to a watched file (more info down below). |
+| path | The path of the file. |
+| prev | Previous version of the file (more info down below). |
+| cur | Current version of the file (more info down below). |
+
+##### `diff` array
+The `diff` key receives an `Array` of different objects representing the diff between previous and current version of a modified file.
 
 Changes example: _(This depicts Alice trying to hide a root session and pretend to be Bob)_
 ```json
@@ -170,10 +177,14 @@ Possible values for the `type` attribute are:
 | __add__ | Contain added lines |
 | __rem__ | Contain removed lines |
 
-##### `metadata` argument
-The `metadata` argument receives an object containing the following keys and values:
+##### `prev` and `cur` objects
+`prev` brings information about __previous__ version of the watched file (its state __before__ modification).
+
+`cur` brings information about __current__ version of the watched file (its state __after__ modification).
+
+Both `prev` and `cur` are objects containing the following keys:
 
 | Key | Description |
 |----------|---------------------------------------|
-| __prev__ | Previous content of the modified file. |
-| __cur__ | Current content of the modified file. |
+| __time__ | Timestamp. |
+| __content__ | The file contents. |
