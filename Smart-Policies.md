@@ -93,7 +93,7 @@ The possible attributes under `policy.params` are:
 | __tip__ | Long description or advise on how to fill this field. | :x: |
 | __default__ | Default value for this attribute. | :x: |
 | __required__ | Whether this field is compulsory or not. | :x: |
-| __options__ | (Only if type is `select`) Object with available options and corresponding labels. E.g.:```{   "opt1" : {     "label": "First option"   },   "opt2" : {     "label": "Second option"   } } ``` | :x: |
+| __options__ | (Only if type is `select`) Object with available options and corresponding labels. E.g.:```{"opt1" : "First option", "opt2" : "Second option"} ``` | :x: |
 
 #### Parameters field types
 The allowed values for `type` are: `text`, `checkbox`, `color`, `date`, `datetime`, `datetime-local`, `email`, `month`, `number`, `password`, `range`, `tel`, `time`, `url`, `week` and `select`.
