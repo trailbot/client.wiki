@@ -2,6 +2,10 @@
 
 Not yet. Consider this Developer Preview to be a pre-alpha. You can play with it as much as you want, but don't rely exclusively on it for securing all your sensitive digital assets yet.
 
+### How much does Trailbot cost?
+
+Trailbot Developer Preview is completely free of charge.
+
 ### What about privacy?
 
 Trailbot encrypts all data, events and settings before sending it though the network by using strong asymmetric cryptography _(PGP with 4096 bits RSA keys)_. You will be the only one holding the keys for decryption and no one will be able to read any of your data—not even us :bomb:.
