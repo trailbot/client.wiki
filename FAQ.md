@@ -8,7 +8,7 @@ Trailbot Developer Preview is completely free of charge.
 
 ### What about privacy?
 
-Trailbot encrypts all data, events and settings before sending it though the network by using strong asymmetric cryptography _(PGP with 4096 bits RSA keys)_. You will be the only one holding the keys for decryption and no one will be able to read any of your data—not even us :bomb:.
+Trailbot encrypts all data, events and settings before sending it though the network by using strong asymmetric cryptography _(PGP with 4096 bits RSA keys)_. You will be the only one holding the keys for decryption and no one will be able to read any of your data—not even us :bomb:
 
 In addition, all communication between the three Trailbot components (Client, Vault and Watcher) happens through TLS-enabled [Secure Web Sockets](https://tools.ietf.org/html/rfc6455) with [HSTS](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security).
 
