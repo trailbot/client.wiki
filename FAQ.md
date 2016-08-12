@@ -51,7 +51,7 @@ Support for more than one client per watcher may be added in the future.
 | Blockchain-backed logs | :white_check_mark: | :x: | :x: |
 | End-to-end encryption | :white_check_mark: | :x: | :x: |
 | Extensible through policies | :white_check_mark: | :x: | :x: |
-| Setup ease (no. of commands) | 5 | ~50 | ~50 |
+| Setup ease (no. of commands) | 4 | ~50 | ~50 |
 
 ### How will Trailbot be licensed?
 
