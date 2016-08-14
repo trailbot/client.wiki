@@ -26,7 +26,7 @@ Every time a watched file gets modified, the watcher generates a diff. Such [dif
 * [**Backup**](https://github.com/trailbot/backup-policy): back up a file to a different location every time it gets modified.
 * [**Rollback**](https://github.com/trailbot/rollbacker-policy): roll modified files back to the previous version.
 * [**Shutdown**](https://github.com/trailbot/shutdown-policy): shut the whole system down.
-* [**Stamper**](https://github.com/trailbot/stamper-policy): embed your files into the blockchain.
+* [**Stamper**](https://github.com/trailbot/stamper-policy): embed the hash of each version of your monitored file into both the Bitcoin and the Ethereum blockchains creating an immutable audit trail
 * [**Zapier**](https://github.com/trailbot/zapier-policy): connect your file events to a whole world of apps.
 * __Do you have any interesting Smart Policy?__ File an issue and we will be happy to add it to this list.
 
