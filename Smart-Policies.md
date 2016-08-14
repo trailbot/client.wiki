@@ -22,7 +22,7 @@ Every time a watched file gets modified, the watcher generates a diff. Such [dif
 
 ## Ready-to-use policies
 
-* [**Mailer**](https://github.com/trailbot/mailer-policy): send an email with the diff between previous version of a file and current one.
+* [**Mailer**](https://github.com/trailbot/mailer-policy): send an email with the diff between the previous version of a file and the current one.
 * [**Backup**](https://github.com/trailbot/backup-policy): back up a file to a different location every time it gets modified.
 * [**Rollback**](https://github.com/trailbot/rollbacker-policy): roll modified files back to the previous version.
 * [**Shutdown**](https://github.com/trailbot/shutdown-policy): shut the whole system down.
